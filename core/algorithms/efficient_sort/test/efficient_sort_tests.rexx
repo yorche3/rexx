@@ -121,21 +121,21 @@ aResult~print
 
 ::method testTreeEmpty
   tree = .RedBlackTree~rb_empty
-  if \self~assertTrue(tree \== .Nil, "rb_empty should create a tree") then return
+  self~assertTrue(tree \== .Nil, "rb_empty should create a tree")
   self~assertTrue(tree~rb_snapshot == .Nil, "empty tree snapshot should be an absent leaf")
   seq = tree~rb_to_sequence
   self~assertFalse(seq == .Nil, "empty tree rb_to_sequence should be a present sequence")
-  if seq \== .Nil then self~assertEquals(0, seq~items, "empty tree rb_to_sequence should be empty")
+  self~assertEquals(0, seq~items, "empty tree rb_to_sequence should be empty")
 
 ::method testTreeLeftRotation
   tree = self~buildTree(.array~of(1, 2))
   if tree == .Nil then return
   root = tree~rb_snapshot
-  if \self~assertFalse(root == .Nil, "tree [1, 2] should have a root") then return
+  self~assertFalse(root == .Nil, "tree [1, 2] should have a root")
   self~assertEquals(2, root[1], "[1, 2] should rotate left leaving 2 as root")
   self~assertEquals(0, root[3], "[1, 2] root should be black")
   left = root[4]
-  if \self~assertFalse(left == .Nil, "[1, 2] root should have a left child") then return
+  self~assertFalse(left == .Nil, "[1, 2] root should have a left child")
   self~assertEquals(1, left[1], "[1, 2] left child should be 1")
   self~assertEquals(1, left[3], "[1, 2] left child should be red")
   self~assertTrue(root[5] == .Nil, "[1, 2] should have no right child")
@@ -165,7 +165,7 @@ aResult~print
   if tree == .Nil then return
   self~assertEquals("1 2 2 2 3", self~show(tree~rb_to_sequence), "duplicates should be emitted by count in-order")
   root = tree~rb_snapshot
-  if \self~assertFalse(root == .Nil, "tree with duplicates should have a root") then return
+  self~assertFalse(root == .Nil, "tree with duplicates should have a root")
   self~assertEquals(2, root[1], "tree [2, 2, 1, 3, 2] should keep 2 at the root")
   self~assertEquals(3, root[2], "node 2 should count its three insertions")
 
@@ -173,10 +173,10 @@ aResult~print
   tree = self~buildTree(.array~of(1, 2, 3))
   if tree == .Nil then return
   snap = tree~rb_snapshot
-  if \self~assertFalse(snap == .Nil, "snapshot should not be absent for a non empty tree") then return
+  self~assertFalse(snap == .Nil, "snapshot should not be absent for a non empty tree")
   snap[1] = 999
   again = tree~rb_snapshot
-  if \self~assertFalse(again == .Nil, "second snapshot should not be absent") then return
+  self~assertFalse(again == .Nil, "second snapshot should not be absent")
   self~assertEquals(2, again[1], "mutating a snapshot should not alter the tree")
   seq = tree~rb_to_sequence
   seq[1] = 999
@@ -194,7 +194,7 @@ aResult~print
     before = input~copy
     res = .EfficientSort~send(alg, work)
     ctx = alg "["label"]"
-    if \self~assertFalse(res == .Nil, ctx "should return a present sequence") then iterate
+    self~assertFalse(res == .Nil, ctx "should return a present sequence")
     self~assertEquals(self~show(expected), self~show(res), ctx "should return the sorted sequence")
     self~assertEquals(expected~items, res~items, ctx "should keep the length")
     self~assertTrue(self~sameFrequencies(input, res), ctx "should keep the frequency of every value")
@@ -262,14 +262,14 @@ aResult~print
 ::method buildTree
   use arg seq
   tree = .RedBlackTree~rb_empty
-  if \self~assertTrue(tree \== .Nil, "rb_empty should create a tree") then return .Nil
+  self~assertTrue(tree \== .Nil, "rb_empty should create a tree")
   done = 0
   expectedSeq = .array~new
   do v over seq
     res = tree~rb_insert(v)
     done = done + 1
     expectedSeq~append(v)
-    if \self~assertTrue(res \== .Nil & res~identityHash == tree~identityHash, "rb_insert of" v "should return the same tree") then return .Nil
+    self~assertTrue(res \== .Nil & res~identityHash == tree~identityHash, "rb_insert of" v "should return the same tree")
     self~checkTree(tree, done, "after inserting" v "(insertion" done "of" self~show(seq)")")
   end
   return tree
@@ -277,7 +277,7 @@ aResult~print
 ::method checkTree
   use arg tree, inserted, ctx
   root = tree~rb_snapshot
-  if \self~assertFalse(root == .Nil, ctx "tree should not be empty") then return
+  self~assertFalse(root == .Nil, ctx "tree should not be empty")
   info = .directory~new
   info~put("", "msg")
   info~put(0, "total")
@@ -308,12 +308,12 @@ aResult~print
 
 ::method assertThreeNodes
   use arg root, label
-  if \self~assertFalse(root == .Nil, label "should have a root") then return
+  self~assertFalse(root == .Nil, label "should have a root")
   self~assertEquals(2, root[1], label "should have 2 at the root")
   self~assertEquals(0, root[3], label "root should be black")
   do side = 4 to 5
     child = root[side]
-    if \self~assertFalse(child == .Nil, label "root should have both children") then return
+    self~assertFalse(child == .Nil, label "root should have both children")
     self~assertEquals(0, child[3], label "children should be black after the color flip")
   end
   self~assertEquals(1, root[4][1], label "left child should be 1")
