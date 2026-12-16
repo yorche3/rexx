@@ -11,7 +11,7 @@ con el intérprete `rexx` y proyectos con pruebas unitarias gestionados con
 | Módulo | Descripción |
 | ------ | ----------- |
 | [`core/foundations/`](core/foundations/) | **Fase 0 — Fundamentos**: `helloworld`, `hellouser`, `unit_test/calculator`, `numbers` |
-| [`core/algorithms/`](core/algorithms/) | **Fase 1 — Algoritmos Puros**: `naive_sort`, `data_structures_basics`, `data_structures_advanced` |
+| [`core/algorithms/`](core/algorithms/) | **Fase 1 — Algoritmos Puros**: `naive_sort`, `data_structures_basics`, `data_structures_advanced`, `efficient_sort` |
 
 ---
 
@@ -46,6 +46,10 @@ rexx test/data_structures_basics_tests.rexx
 # Data Structures Advanced Tests
 cd core/algorithms/data_structures_advanced
 rexx test/data_structures_advanced_tests.rexx
+
+# Efficient Sort Tests
+cd core/algorithms/efficient_sort
+rexx test/efficient_sort_tests.rexx
 ```
 
 ---
