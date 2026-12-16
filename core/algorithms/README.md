@@ -2,7 +2,9 @@
 
 Implementaciones de la [Fase 1 — Algoritmos Puros](https://yorche3.github.io/programming_languages/ROADMAP/#fase-1--algoritmos-puros--algorithms-pure-) en **REXX** (Open Object Rexx): ordenamientos elementales, estructuras de datos propias, ordenamientos óptimos y distribuidos, y búsqueda.
 
-Los módulos de esta fase trabajan sobre `.Array` de ooRexx, que se ordenan *in-place* y se devuelven; el caso nulo se representa con `.Nil` como indicador de fallo (no hay excepciones) y el array vacío es `.array~new`.
+Los módulos de esta fase trabajan sobre `.Array` de ooRexx: unos ordenan *in-place* y devuelven el mismo objeto y otros devuelven un `.Array` nuevo; el caso nulo se representa con `.Nil` como indicador de fallo (no hay excepciones) y el array vacío es `.array~new`. `efficient_sort` añade además la superficie de prueba de la Vía B (`heap_build`, `sift_down` y el árbol `RedBlackTree`).
+
+**EN:** The modules of this phase work on ooRexx `.Array` objects: some sort *in place* and return the same object, others return a new `.Array`; the null case is represented by `.Nil` as the failure indicator (no exceptions are thrown) and the empty array is `.array~new`. `efficient_sort` also adds the Path B test surface (`heap_build`, `sift_down`, and the `RedBlackTree` tree).
 
 ---
 
@@ -13,6 +15,7 @@ Los módulos de esta fase trabajan sobre `.Array` de ooRexx, que se ordenan *in-
 | [`naive_sort/`](naive_sort/) | [05_Naive_Sort](https://yorche3.github.io/programming_languages/core/algorithms/05_Naive_Sort/) | `rexx test/naive_sort_tests.rexx` (ooRexxUnit) | 24 | ✅ |
 | [`data_structures_basics/`](data_structures_basics/) | [06_Data_Structures_Basics](https://yorche3.github.io/programming_languages/core/algorithms/06_Data_Structures_Basics/) | `rexx test/data_structures_basics_tests.rexx` (ooRexxUnit) | 23 | ✅ |
 | [`data_structures_advanced/`](data_structures_advanced/) | [07_Data_Structures_Advanced](https://yorche3.github.io/programming_languages/core/algorithms/07_Data_Structures_Advanced/) | `rexx test/data_structures_advanced_tests.rexx` (ooRexxUnit) | 24 | ✅ |
+| [`efficient_sort/`](efficient_sort/) | [08_Efficient_Sort](https://yorche3.github.io/programming_languages/core/algorithms/08_Efficient_Sort/) | `rexx test/efficient_sort_tests.rexx` (ooRexxUnit) | 22 | ✅ |
 
 ---
 
@@ -32,11 +35,18 @@ algorithms/
 │   ├── test/
 │   │   └── data_structures_basics_tests.rexx # Suite: 23 tests (106 aserciones)
 │   └── README.md
-└── data_structures_advanced/        # 07_Data_Structures_Advanced
+├── data_structures_advanced/        # 07_Data_Structures_Advanced
+│   ├── src/
+│   │   └── data_structures_advanced.rexx # Módulo: clases Node, TreeNode, BinaryTree, GraphNode, Graph
+│   ├── test/
+│   │   └── data_structures_advanced_tests.rexx # Suite: 24 test runs (156 aserciones)
+│   └── README.md
+└── efficient_sort/                  # 08_Efficient_Sort
+    ├── .gitignore
     ├── src/
-    │   └── data_structures_advanced.rexx # Módulo: clases Node, TreeNode, BinaryTree, GraphNode, Graph
+    │   └── efficient_sort.rexx      # Módulo: clases EfficientSort, RedBlackTree, RedBlackNode
     ├── test/
-    │   └── data_structures_advanced_tests.rexx # Suite: 24 test runs (156 aserciones)
+    │   └── efficient_sort_tests.rexx # Suite: 22 test runs (660 aserciones)
     └── README.md
 ```
 
@@ -53,10 +63,10 @@ algorithms/
 | **Runner** | `.TestSuite~new(.XTest)~execute` + `~print`; no hay archivo `run_tests` |
 | **Separación** | `src/` (módulo) ↔ `test/` (suites) |
 | **Módulo fuente** | Una clase ooRexx (`::class`) con métodos de clase: `.NaiveSort~selection_sort(arr)` |
-| **API** | Una función por algoritmo, con el `.Array` recibido y devuelto |
-| **Naming** | `snake_case` idéntico al de la especificación (`selection_sort`); los métodos de test de la suite usan `camelCase` (`testSelectionSort`) |
-| **Mutabilidad** | `.Array` mutable e 1-based: lectura `arr~at(i)`, escritura `arr[i] = v` |
-| **Nulabilidad** | `.Nil` como indicador de fallo (no se lanzan excepciones); el array vacío es `.array~new` |
+| **API** | Una función por algoritmo, con el `.Array` recibido y devuelto; `efficient_sort` añade la superficie de prueba de la Vía B (`heap_build`, `sift_down`, `RedBlackTree~rb_empty/rb_insert/rb_to_sequence/rb_snapshot`) |
+| **Naming** | `snake_case` idéntico al de la especificación (`selection_sort`, `quick_sort`); los métodos de test de la suite usan `camelCase` (`testSelectionSort`, `testUnorderedSequence`) |
+| **Mutabilidad** | `.Array` mutable e 1-based: lectura `arr~at(i)`, escritura `arr[i] = v`; quick y heap ordenan *in-place* y devuelven el mismo objeto, merge y rojo-negro devuelven un `.Array` nuevo |
+| **Nulabilidad** | `.Nil` como indicador de fallo (no se lanzan excepciones); el array vacío es `.array~new` y la ausencia se compara por identidad (`arr == .Nil`) |
 | **Mensajes de aserción** | `assertEquals(expected, actual, message)` con el mensaje del contrato (`selection_sort should sort an unsorted array`) |
 | **Verificación estática** | ❌ No hay analizador estático: `rexxc` no reporta errores de sintaxis y sale con 0; la comprobación real es cargar el módulo ejecutando la suite |
 | **Artefactos** | Ninguno: ooRexx interpreta los fuentes y no genera salida |
@@ -78,6 +88,10 @@ rexx test/data_structures_basics_tests.rexx
 # Data Structures Advanced Tests
 cd data_structures_advanced
 rexx test/data_structures_advanced_tests.rexx
+
+# Efficient Sort Tests
+cd ../efficient_sort
+rexx test/efficient_sort_tests.rexx
 ```
 
 ---
